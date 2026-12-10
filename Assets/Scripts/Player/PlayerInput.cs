@@ -1,12 +1,14 @@
 using UnityEngine;
 // ReSharper disable All
 
-namespace MetroPlatform.Player
+namespace MetroPlatform
 {
     public class PlayerInput : MonoBehaviour
     {
         public float InputAxisX;
         public bool InputJump;
+        
+        public bool InputAttack;
         
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
@@ -19,6 +21,7 @@ namespace MetroPlatform.Player
         {
             InputAxisX = Input.GetAxisRaw("Horizontal");
             InputJump = Input.GetButtonDown("Jump");
+            InputAttack = Input.GetMouseButtonDown(0);
         }
     }
 }

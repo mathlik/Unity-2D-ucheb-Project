@@ -35,6 +35,7 @@ namespace MetroPlatform
         
         }
         
+        // ReSharper disable Unity.PerformanceAnalysis
         public void Start()
         {
             if (Debugging)
@@ -50,6 +51,7 @@ namespace MetroPlatform
         }
         
         // Update is called once per frame
+        // ReSharper disable Unity.PerformanceAnalysis
         public void Stop()
         {
             if (Debugging)

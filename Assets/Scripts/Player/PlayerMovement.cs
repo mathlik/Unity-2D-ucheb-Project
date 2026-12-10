@@ -4,7 +4,7 @@ using System.Collections.Generic;
 
 namespace MetroPlatform.Player
 {
-    public class PlayerMovement : MonoBehaviour
+    public class PlayerMovement : DebuggableMonoBehaviour
     {
         [Header("Movement settings")] 
         [SerializeField] private float _walkSpeed = 6f;
@@ -72,6 +72,10 @@ namespace MetroPlatform.Player
         private void InitializeTimers()
         {
             _timerJump = new TimerCountdown(_jumpTimeTotal, "_timerJump");
+            if (Debugging)
+            {
+                _timerJump.Debugging = true;
+            }
             _timerFall = new TimerCountdown(999f, "_timerFall");
             _timerCoyoteTime = new TimerCountdown(_coyotaTimeTotal, "_timerCoyoteTime");
             
@@ -118,7 +122,10 @@ namespace MetroPlatform.Player
             foreach (var timer in _timers)
             {
                 if (timer.IsRunning)
+                {
+                    ConditDebugLog($"timer: {timer.Name} is running");
                     timer.Tick(Time.deltaTime);
+                }
             }
         }
         
@@ -129,11 +136,17 @@ namespace MetroPlatform.Player
             
             //Jump
             if (_timerJump.IsRunning)
+            {
                 _moveVertical = FixedJump();
+                ConditDebugLog($"_moveVertical: {_moveVertical}");
+            }
             //Fall
             else if (_timerFall.IsRunning)
+            {
                 _moveVertical = FixedFall();
-            
+                ConditDebugLog($"_moveVertical: {_moveVertical}");
+            }
+
             //Check if we should change Character state
             ChangeTimersState();
             
@@ -160,14 +173,16 @@ namespace MetroPlatform.Player
 
         private void Flip(float _inputAxisX)
         {
-            if (_inputAxisX >= 0)
-            {
+            if (_inputAxisX == 0) return;
+            
+            if (_inputAxisX > 0)
                 transform.localEulerAngles = Vector3.zero;
-            }
-            else 
-            {
+            else
                 transform.localEulerAngles = new Vector3(0, -180, 0);
-            }
+                
+                
+            
+            
         }
 
         private void _inputBufferJump(bool inputJump)
