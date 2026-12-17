@@ -151,6 +151,7 @@ GameObject:
   - component: {fileID: 3722886066832384003}
   - component: {fileID: 2003115141821425881}
   - component: {fileID: 1737661774549278775}
+  - component: {fileID: 1175433990052792324}
   m_Layer: 22
   m_Name: Player
   m_TagString: Untagged
@@ -262,6 +263,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92d31b346102ad94f8350de64cd9949a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+  Debugging: 1
   _walkSpeed: 6
   _jumpForce: 18
   _jumpLayerMask:
@@ -280,7 +282,7 @@ MonoBehaviour:
   _groundHit: {fileID: 0}
   _moveVertical: 0
   _timerJump:
-    Debugging: 1
+    Debugging: 0
     Name: _timerJump
     _timeTotal: 0.35
     _timeCounter: 0
@@ -318,6 +320,18 @@ MonoBehaviour:
   InputAxisX: 0
   InputJump: 0
   InputAttack: 0
+--- !u!114 &1175433990052792324
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1919734528028079029}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8c792ec24a25204fa6bcb2f082266c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MetroPlatform.BaseHealth
 --- !u!1 &2785944238073086298
 GameObject:
   m_ObjectHideFlags: 0
@@ -345,7 +359,7 @@ Transform:
   m_GameObject: {fileID: 2785944238073086298}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.66, y: -0.19999999, z: 0}
+  m_LocalPosition: {x: 0.526, y: -0.19999999, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -409,6 +423,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 348599f87cac5d143949e8a383e7f0db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MetroPlatform.PlayerAtack
+  Debugging: 0
   _distance: 1.25
   _contactFilter:
     useTriggers: 0
@@ -507,8 +522,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -537244301
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 11eb68bf05c66ff44875f4f4444df242, type: 3}
@@ -555,6 +570,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b98ce84613c7e1c4ea44480d8911fa52, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MetroPlatform.AnimEventCatcher
+  Debugging: 0
   _playerAttack: {fileID: 5196216538612474500}
 --- !u!1 &8875698324737549957
 GameObject:
